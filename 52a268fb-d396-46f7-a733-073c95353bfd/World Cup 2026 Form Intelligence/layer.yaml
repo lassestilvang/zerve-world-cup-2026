@@ -1,0 +1,214 @@
+id: 4e2484d4-6236-45af-b512-b6806f2f5082
+name: World Cup 2026 Form Intelligence
+type: 1
+canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+blocks:
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: "Creates a styled horizontal bar chart visualizing model feature importance\u2014\
+    showing which factors (ELO gap, form gaps, home advantage) most strongly predict\
+    \ match wins, with coefficients color-coded by positive (blue) and negative (orange)\
+    \ impact."
+  height: 1000
+  id: 19d609b5-4e23-4071-8e06-632a14dcdaa8
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: "Visualizations \u2014 Feature Importance & Model Comparison"
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 16000
+  y: 0
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: Creates a scatter plot comparing team reputation scores (x-axis) vs
+    current form scores (y-axis) to identify overrated and underrated teams for World
+    Cup 2026, with color-coded zones and team labels.
+  height: 1000
+  id: 33141731-2518-4cb7-82d4-357919903eca
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: "Visualizations \u2014 Form vs Reputation Scatter"
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 14000
+  y: 0
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: 'Compares two predictive models for match outcomes: a baseline using
+    ELO rating only vs. an enhanced model adding team form metrics. Trains both on
+    80% of 180 matches, evaluates on 20% using accuracy, log-loss, and Brier score
+    to quantify form features'' predictive value.'
+  height: 1000
+  id: 6edd7110-be4c-45c2-bd89-0de35afe2b2c
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: Validation & Backtest
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 10000
+  y: 0
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: Creates a horizontal grouped bar chart displaying attack, midfield,
+    and defense sub-scores for 16 World Cup nations, ranked by overall form score,
+    with gold diamond markers highlighting overall performance.
+  height: 1000
+  id: 71a461b0-e919-4c43-a22f-4d02b7c8cde5
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: "Visualizations \u2014 Team Form Dashboard"
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 12000
+  y: 0
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: Establishes national team reputation baseline using FIFA rankings and
+    ELO ratings (March 2025), normalizing both metrics to 0-100 scale. Creates composite
+    reputation score (60% ELO, 40% FIFA) for teams in dataset, then displays team
+    standings and player roster summary by nationality.
+  height: 1000
+  id: 78bd283f-28ab-43c4-9431-d7d265fb3fac
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: National Team Mapping & Reputation
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 2000
+  y: 0
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: Creates a dataset of ~120 international players from World Cup 2026
+    contender nations with realistic 2024-25 season statistics. Includes per-90 performance
+    metrics (goals, assists, xG, xA, key passes, progressive carries, tackles, interceptions)
+    for forward, midfielder, and defender positions.
+  height: 1000
+  id: 8d8a38eb-8a83-4825-a856-94bd36eeff31
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: Ingest Player Data (FBref)
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 0
+  y: 0
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: Computes team performance ratings (attack, midfield, defense) by aggregating
+    player stats weighted by minutes played, then normalizes to 0-100 scale. Generates
+    overall form score and identifies over/underrated teams by comparing current form
+    vs historical reputation.
+  height: 1000
+  id: a9ecbbd9-c8a0-496a-8a83-820a9f1f7983
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: "Feature Engineering \u2014 Team Form Scores"
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 4000
+  y: 0
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: Generates match insights by explaining prediction drivers (top 3 positive/negative
+    factors), predicting win/draw/loss probabilities, rating teams as overrated/underrated,
+    and calculating key player dependency scores for featured matchups.
+  height: 1000
+  id: bd295f8f-4543-48d8-a8c9-579c69792426
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: Insight Engine
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 8000
+  y: 0
+- auto_size: false
+  canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  compute_settings: null
+  description: Trains a logistic regression model to predict international soccer
+    match outcomes (home win, draw, away win) using team differential features (attack,
+    midfield, defense, form, ELO rating, home advantage). Evaluates model performance
+    and exports a prediction function.
+  height: 1000
+  id: df7c5ae0-8a5e-435b-868b-e5a1117c6f01
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  name: "Model \u2014 Logistic Regression Predictor"
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 6000
+  y: 0
+edges:
+- canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  id: 390aff09-5d23-42d3-b92c-9b88a1e74cfd
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  source: 33141731-2518-4cb7-82d4-357919903eca
+  target: 19d609b5-4e23-4071-8e06-632a14dcdaa8
+- canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  id: 7dcb7c36-a13f-4e67-ac3e-779759bed9f9
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  source: df7c5ae0-8a5e-435b-868b-e5a1117c6f01
+  target: bd295f8f-4543-48d8-a8c9-579c69792426
+- canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  id: 82a685ab-cdfa-4bc1-9ee9-d771af62c2a2
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  source: 78bd283f-28ab-43c4-9431-d7d265fb3fac
+  target: a9ecbbd9-c8a0-496a-8a83-820a9f1f7983
+- canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  id: a01a80a0-55c8-4474-b02b-5a366dbbe698
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  source: 71a461b0-e919-4c43-a22f-4d02b7c8cde5
+  target: 33141731-2518-4cb7-82d4-357919903eca
+- canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  id: ad841c04-6bed-4a2d-b165-a6c0035e0fae
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  source: bd295f8f-4543-48d8-a8c9-579c69792426
+  target: 6edd7110-be4c-45c2-bd89-0de35afe2b2c
+- canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  id: b3f4101d-9944-4675-8e61-cd9e248a0050
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  source: 6edd7110-be4c-45c2-bd89-0de35afe2b2c
+  target: 71a461b0-e919-4c43-a22f-4d02b7c8cde5
+- canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  id: e1c2cf32-cf59-4dfe-a086-2fdfe1bbe8f4
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  source: 8d8a38eb-8a83-4825-a856-94bd36eeff31
+  target: 78bd283f-28ab-43c4-9431-d7d265fb3fac
+- canvas_id: 52a268fb-d396-46f7-a733-073c95353bfd
+  id: f0545781-ba15-4a63-9873-ce9304d7eb6a
+  layer_id: 4e2484d4-6236-45af-b512-b6806f2f5082
+  source: a9ecbbd9-c8a0-496a-8a83-820a9f1f7983
+  target: df7c5ae0-8a5e-435b-868b-e5a1117c6f01
