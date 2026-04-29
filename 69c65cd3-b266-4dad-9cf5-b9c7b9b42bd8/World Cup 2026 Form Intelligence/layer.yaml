@@ -1,0 +1,96 @@
+id: c47b2c3e-26a6-4e71-a112-55553e72caff
+name: World Cup 2026 Form Intelligence
+type: 1
+canvas_id: 69c65cd3-b266-4dad-9cf5-b9c7b9b42bd8
+blocks:
+- auto_size: false
+  canvas_id: 69c65cd3-b266-4dad-9cf5-b9c7b9b42bd8
+  compute_settings: null
+  description: Generates World Cup 2026 qualification dataset with 32 teams, realistic
+    player rosters (15 players each across FW/MF/CB/RB/LB/GK positions), team reputation
+    scores, and randomized match outcomes with player-level performance stats.
+  height: 1000
+  id: 36af73d9-631d-410a-8346-42b736254669
+  layer_id: c47b2c3e-26a6-4e71-a112-55553e72caff
+  name: "Data Pipeline \u2014 Player & Team Stats"
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 0
+  y: 0
+- auto_size: false
+  canvas_id: 69c65cd3-b266-4dad-9cf5-b9c7b9b42bd8
+  compute_settings: null
+  description: Analyzes team performance vs reputation to identify overrated/underrated
+    teams, generates natural language match explanations comparing form across attack/midfield/defense,
+    and simulates impact of removing key players on team form scores.
+  height: 1000
+  id: 5b44b353-4019-4fe7-b54b-62b5a6ee91a4
+  layer_id: c47b2c3e-26a6-4e71-a112-55553e72caff
+  name: Insights Engine
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 6000
+  y: 0
+- auto_size: false
+  canvas_id: 69c65cd3-b266-4dad-9cf5-b9c7b9b42bd8
+  compute_settings: null
+  description: "Computes team-level soccer form scores by aggregating player performance\
+    \ metrics (xG, xA, tackles, interceptions) weighted by minutes played, then normalizes\
+    \ to 0\u2013100 scales for Attack, Midfield, Defense, and Depth; combines into\
+    \ an overall Form Score (40% Attack, 30% Midfield, 25% Defense, 5% Depth) and\
+    \ merges with team reputation ratings."
+  height: 1000
+  id: 6a82fc18-5398-4ba4-859f-89d0ec9a7e9c
+  layer_id: c47b2c3e-26a6-4e71-a112-55553e72caff
+  name: "Feature Engineering \u2014 Team Form Scores"
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 2000
+  y: 0
+- auto_size: false
+  canvas_id: 69c65cd3-b266-4dad-9cf5-b9c7b9b42bd8
+  compute_settings: null
+  description: Trains logistic regression models to compare form-based vs reputation-based
+    match outcome prediction. Simulates match results using team form data, evaluates
+    accuracy across models, and provides a prediction function returning win/draw/loss
+    probabilities for any matchup.
+  height: 1000
+  id: 73d11b49-00f5-411e-a0f5-7eea6f10626b
+  layer_id: c47b2c3e-26a6-4e71-a112-55553e72caff
+  name: "Model Training \u2014 Form vs Reputation"
+  parent_id: null
+  properties: {}
+  status: 3
+  type: 1
+  variables: null
+  width: 1600
+  x: 4000
+  y: 0
+edges:
+- canvas_id: 69c65cd3-b266-4dad-9cf5-b9c7b9b42bd8
+  id: 4b2f8c60-63e3-43c7-8ff0-a769131a3b84
+  layer_id: c47b2c3e-26a6-4e71-a112-55553e72caff
+  source: 36af73d9-631d-410a-8346-42b736254669
+  target: 6a82fc18-5398-4ba4-859f-89d0ec9a7e9c
+- canvas_id: 69c65cd3-b266-4dad-9cf5-b9c7b9b42bd8
+  id: 93e1e287-265d-4dc4-8e13-d04525dff717
+  layer_id: c47b2c3e-26a6-4e71-a112-55553e72caff
+  source: 6a82fc18-5398-4ba4-859f-89d0ec9a7e9c
+  target: 73d11b49-00f5-411e-a0f5-7eea6f10626b
+- canvas_id: 69c65cd3-b266-4dad-9cf5-b9c7b9b42bd8
+  id: cec3bc0b-f9d3-42e2-a6b0-e39b5ff684ff
+  layer_id: c47b2c3e-26a6-4e71-a112-55553e72caff
+  source: 73d11b49-00f5-411e-a0f5-7eea6f10626b
+  target: 5b44b353-4019-4fe7-b54b-62b5a6ee91a4
